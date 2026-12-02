@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Print only the active invoice (and not the rest of the admin app). */
+@media print {
+  /* Never leak link target URLs into printed output (avoids the browser's
+     default "a (http://…)" expansion on every visible anchor). */
+  a[href]::after {
+    content: "" !important;
+  }
+
+  /* Hide everything in the app… */
+  body.printing * {
+    visibility: hidden;
+  }
+  /* …then bring only the active invoice back. */
+  body.printing #print-invoice,
+  body.printing #print-invoice * {
+    visibility: visible;
+  }
+  body.printing #print-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    background: #ffffff;
+  }
+  body.printing #print-invoice .print\:hidden {
+    display: none !important;
+  }
+}

@@ -1,0 +1,36 @@
+# Dependencies & build output
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+backend-go/cake-shop.exe
+backend-go/cake-shop.exe~
+*.exe
+*.exe~
+
+# Secrets — never commit real credentials
+.env
+backend-go/.env
+*.env.local
+!.env.example
+!frontend/.env.example
+!frontend/.env.development
+!frontend/.env.production
+
+# Logs & temporary files
+*.log
+logs/
+0
+backend-go/test-upload.png
+.DS_Store
+.idea/
+.vscode/
+
+# Local notes / QA docs — keep locally, don't publish
+/ADMIN_FEATURES.md
+/CARA-MENJALANKAN-WEB.md
+/MASTER QA & QUALITY ASSURANCE PROTOCOL.md
+/QA_*.md
+/RUN_INSTRUCTIONS.md
+/SECURITY.md
+/responsivedesign.md
+/frontend/README.md
